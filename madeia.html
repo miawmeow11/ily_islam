@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Islam Awd</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Optimasi Tampilan HP */
+        html, body {
+            overflow-x: hidden;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* Theme: Deep Navy & Midnight Gradient */
+            background: linear-gradient(135deg, #0b132b, #1c2541, #0b132b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #f1f5f9;
+        }
+
+        /* Music Toggle Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(125, 149, 186, 0.8);
+            border: 1px solid #3b82f6;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            color: #dbebff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        input[type="password"], textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: rgba(87, 105, 134, 0.8);
+            border: 2px solid #3b82f6;
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        input[type="password"]::placeholder, textarea::placeholder {
+            color: #eaf3ff;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+            text-align: left;
+        }
+
+        button, .btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 5px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        #btnNo {
+            position: relative;
+            transition: all 0.2s ease;
+            background-color: #475569;
+        }
+
+        /* Photo Slider khusus 1:1 tanpa terpotong */
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(15, 23, 42, 0.5);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .slider img {
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 15px;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+        }
+
+        .slider-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .slider-btns button {
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            background-color: #1e293b;
+            border: 1px solid #3b82f6;
+        }
+
+        .typing-container {
+            text-align: left;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px 0;
+            min-height: 150px;
+            font-size: 1rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            color: #3b82f6;
+            animation: floatUp 4s linear infinite;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        .error-msg {
+            color: #f87171;
+            font-size: 0.85rem;
+            display: none;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicToggleBtn">🎵 Play Music</button>
+
+<div class="container">
+    
+    <!-- SLIDE 1 -->
+    <div class="slide active" id="slide1">
+        <h2>I made this website just for u, Islam Awd 💙</h2>
+        <p style="font-size: 0.85rem; color: #93c5fd; font-style: italic; margin-bottom: 15px;">
+            How are you? Plszz tell me in the box i provided here
+        </p>
+        <button onclick="startApp()">Next ✨</button>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="slide2">
+        <h2>Enter Birth PIN</h2>
+        <input type="password" id="pin1" placeholder="Enter 6-digit PIN" maxlength="6">
+        <div class="error-msg" id="err1">Incorrect PIN, try again!</div>
+        <button onclick="checkPin(1, '111106', 3)">Enter</button>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="slide3">
+        <h2>Enter Birth PIN again</h2>
+        <input type="password" id="pin2" placeholder="Enter 6-digit PIN" maxlength="6">
+        <div class="error-msg" id="err2">Incorrect PIN, try again!</div>
+        <button onclick="checkPin(2, '110308', 4)">Enter</button>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide" id="slide4">
+        <h2>Do u still love me?</h2>
+        <div style="margin-top: 25px; min-height: 60px;">
+            <button onclick="nextSlide(5)">Yes!</button>
+            <button id="btnNo" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide" id="slide5">
+        <h2>Do u miss me? 🤍</h2>
+        <div style="margin-top: 20px;">
+            <button onclick="nextSlide(6)">Always</button>
+            <button id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Never</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide" id="slide6">
+        <h2>The person I love the most :></h2>
+        <div class="slider-container">
+            <div class="slider" id="slider">
+                <img src="a.jpeg" alt="Photo 1">
+                <img src="b.jpeg" alt="Photo 2">
+                <img src="c.jpeg" alt="Photo 3">
+            </div>
+        </div>
+        <div class="slider-btns">
+            <button onclick="prevFoto()">❮ Prev</button>
+            <button onclick="nextFoto()">Next ❯</button>
+        </div>
+        <br>
+        <button onclick="goToSlide7()">Next!</button>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide" id="slide7">
+        <h2>The reason why I love u</h2>
+        <div class="typing-container" id="typewriter"></div>
+        <button id="btnAfterTyping" style="display: none;" onclick="nextSlide(8)">Next!</button>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide" id="slide8">
+        <h2>Tell me everything here hunny</h2>
+        <textarea id="saranText" placeholder="Write your message or thoughts here..."></textarea>
+        <br>
+        <button onclick="sendToWA()">Send Message 💌</button>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide" id="slide9">
+        <h1 style="font-size: 2.2rem; color: #60a5fa;">I LOVE YOU SO SO SO MUCH 💙</h1>
+        <p style="margin-top: 10px; color: #cbd5e1;">You're my best part ✨</p>
+    </div>
+
+</div>
+
+<!-- File audio lokal bestpart.mp3 (atau online stream backup) -->
+<audio id="bgMusic" src="HER_-_Best_Part_CeeNaija.com_.mp3" loop></audio>
+
+<script>
+    let currentFoto = 0;
+    const phoneNum = "62882002659736"; // Ganti dengan nomor WhatsApp kamu (format 62...)
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggleBtn');
+
+    function startApp() {
+        playAudio();
+        nextSlide(2);
+    }
+
+    function playAudio() {
+        audio.play().then(() => {
+            musicBtn.innerHTML = "🔊 Pause";
+        }).catch((err) => {
+            // Backup otomatis pakai link online jika file bestpart.mp3 lokal tidak ada
+            audio.src = "https://files.catbox.moe/m2wfxp.mp3";
+            audio.play().then(() => {
+                musicBtn.innerHTML = "🔊 Pause";
+            }).catch(() => {
+                musicBtn.innerHTML = "🎵 Play Music";
+            });
+        });
+    }
+
+    function toggleMusic() {
+        if (audio.paused) {
+            audio.play();
+            musicBtn.innerHTML = "🔊 Pause";
+        } else {
+            audio.pause();
+            musicBtn.innerHTML = "🎵 Play Music";
+        }
+    }
+
+    function nextSlide(slideNumber) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById(`slide${slideNumber}`).classList.add('active');
+    }
+
+    function checkPin(pinNum, correctPin, nextSlideNum) {
+        const inputVal = document.getElementById(`pin${pinNum}`).value;
+        const errElement = document.getElementById(`err${pinNum}`);
+        
+        if (inputVal === correctPin) {
+            errElement.style.display = 'none';
+            nextSlide(nextSlideNum);
+        } else {
+            errElement.style.display = 'block';
+        }
+    }
+
+    function moveButton() {
+        const btn = document.getElementById('btnNo');
+        const x = Math.random() * (window.innerWidth - 100) - (window.innerWidth / 2 - 50);
+        const y = Math.random() * (window.innerHeight - 100) - (window.innerHeight / 2 - 50);
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function nextFoto() {
+        if (currentFoto < 2) {
+            currentFoto++;
+            updateSlider();
+        }
+    }
+
+    function prevFoto() {
+        if (currentFoto > 0) {
+            currentFoto--;
+            updateSlider();
+        }
+    }
+
+    function updateSlider() {
+        const slider = document.getElementById('slider');
+        slider.style.transform = `translateX(-${currentFoto * 100}%)`;
+    }
+
+    function goToSlide7() {
+        nextSlide(7);
+        const text = "🔹 You’re patient, responsible, and focused.\n\n🔹 You make me feel safe.\n\n🔹 I don’t want a future without u in it.";
+        let i = 0;
+        const speed = 45; 
+        const container = document.getElementById("typewriter");
+        container.innerHTML = "";
+
+        function typeWriter() {
+            if (i < text.length) {
+                if (text.charAt(i) === "\n") {
+                    container.innerHTML += "<br>";
+                } else {
+                    container.innerHTML += text.charAt(i);
+                }
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                document.getElementById("btnAfterTyping").style.display = "inline-block";
+            }
+        }
+        typeWriter();
+    }
+
+    function sendToWA() {
+        const text = document.getElementById("saranText").value;
+        if(text.trim() !== "") {
+            const url = `https://wa.me/${phoneNum}?text=` + encodeURIComponent("Message from website:\n\n" + text);
+            window.open(url, '_blank');
+        }
+        nextSlide(9);
+        startHearts();
+    }
+
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '🤍';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }, 250);
+    }
+</script>
+
+</body>
+</html>
